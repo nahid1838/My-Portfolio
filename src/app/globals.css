@@ -88,6 +88,36 @@ section[id] {
   animation: toast-in 0.3s ease-out;
 }
 
+/* Dark popup for native <select> on desktop (Chrome/Edge 135+, Firefox).
+   Mobile browsers ignore this and show their native OS picker — best UX there. */
+select::picker(select) {
+  background: #141418;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  padding: 0.35rem;
+  margin-block: 4px;
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.9);
+}
+
+select option {
+  background-color: #141418;
+  color: #d1d5db;
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.7rem;
+  margin: 2px 0;
+}
+
+select option:disabled {
+  color: #6b7280;
+}
+
+select option:hover,
+select option:checked,
+select option:focus {
+  background-color: rgba(249, 115, 22, 0.16);
+  color: #fb923c;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

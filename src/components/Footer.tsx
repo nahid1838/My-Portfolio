@@ -1,5 +1,5 @@
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
-import { FiMail } from "react-icons/fi";
+import { FiFileText, FiMail } from "react-icons/fi";
 import Logo from "./Logo";
 import { navLinks, services, site, socials } from "@/data/site";
 
@@ -7,6 +7,7 @@ const socialIcons: Record<string, React.ReactNode> = {
   GitHub: <FaGithub aria-hidden="true" />,
   LinkedIn: <FaLinkedinIn aria-hidden="true" />,
   Email: <FiMail aria-hidden="true" />,
+  Resume: <FiFileText aria-hidden="true" />,
 };
 
 // new Date() is blocked during prerendering with cacheComponents —

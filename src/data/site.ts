@@ -35,7 +35,9 @@ export const site = {
   email: "md.nahid186502@gmail.com",
   phone: "01690197119",
   whatsapp: "01690197119",
-  resume: "/resume/Nahid-Resume.pdf", // file not ready yet — button stays clickable
+  resume: "/resume/Nahid-Resume.pdf", // self-hosted PDF in /public/resume
+  resumeDrive:
+    "https://drive.google.com/file/d/18k-Uo-7OBvw68NQ3TzIprgpSMl4QsSVP/view?usp=sharing",
   availability: "Available for Freelance",
   responseTime: "Within 24 hours",
   profileImage: "/images/profile.png",
@@ -56,6 +58,7 @@ export const socials = [
   { label: "GitHub", href: "https://github.com/nahid1838" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/nadiul-islam-nahid/" },
   { label: "Email", href: "mailto:md.nahid186502@gmail.com" },
+  { label: "Resume", href: site.resumeDrive },
 ];
 
 export const about = {
@@ -140,6 +143,80 @@ export const techs: {
 
 export const projects = [
   {
+    slug: "uk-job-board",
+    title: "UK Job Board",
+    description:
+      "A full-stack job portal connecting job seekers with employers across the UK, featuring job listings, company profiles, application management, and role-based dashboards.",
+
+    overview:
+      "UK Job Board is a full-stack recruitment platform designed to simplify the job search and hiring process in the United Kingdom. Job seekers can explore opportunities, discover companies, and manage their job applications, while employers can create company profiles, publish job vacancies, and manage applicants. The platform also includes an admin dashboard for managing users, approving employer applications, and maintaining platform activities. Building this project strengthened my understanding of authentication, role-based access control, database management, and full-stack application development.",
+
+    features: [
+      "Google and GitHub authentication with secure account management",
+      "Role-based dashboards for Job Seekers, Employers, and Admins",
+      "Job posting, browsing, searching, and filtering functionality",
+      "Job application and application status management",
+      "Employer registration and admin approval workflow",
+      "Company profiles and detailed job information",
+      "CV upload and management for job seekers",
+      "Responsive design for desktop, tablet, and mobile devices"
+    ],
+
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Better Auth"
+    ],
+
+    image: "/projects/uk-job-board.png",
+    live: "https://uk-job-board-frontend.vercel.app",
+    frontendRepo: "https://github.com/nahid1838/UK-Job-Board-Frontend",
+    backendRepo: "https://github.com/nahid1838/UK-Job-Board-Backend",
+  },
+  {
+    slug: "equipora",
+    title: "Equipora",
+    description:
+      "A full-stack equipment rental marketplace where users can discover, rent, and manage equipment across multiple categories, while owners can list and manage their rental products.",
+
+    overview:
+      "Equipora is a full-stack equipment rental marketplace built to connect equipment owners with customers looking for rental solutions. Users can explore equipment across categories such as Construction, Photography, Vehicles & Transportation, Agriculture, Electronics, and Events. Customers can book equipment for daily, weekly, or monthly periods, while equipment owners can manage their listings and rental requests. The platform also includes an admin dashboard for managing users, equipment, and platform activities. Developing Equipora helped me gain practical experience with authentication, payment integration, booking management, REST APIs, database operations, and role-based authorization.",
+
+    features: [
+      "Role-based authentication for Customers, Owners, and Admins",
+      "Equipment listing and management for equipment owners",
+      "Equipment browsing by category with search and filtering",
+      "Daily, weekly, and monthly rental options",
+      "Rental booking and availability management",
+      "Booking approval and rejection workflow",
+      "Stripe Checkout payment integration",
+      "Image uploads using ImgBB",
+      "Customer reviews and ratings",
+      "Dedicated dashboards for Customers, Owners, and Admins",
+      "Responsive light and dark theme",
+    ],
+
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Better Auth",
+      "Stripe"
+    ],
+
+    image: "/projects/equipora.png",
+    live: "https://equipora-client-beta.vercel.app",
+    frontendRepo: "https://github.com/nahid1838/Equipora-Frontend",
+    backendRepo: "https://github.com/nahid1838/Equipora-Backend",
+  },
+  {
     slug: "togetherly",
     title: "Togetherly – Small Acts. Big Impact.",
     description:
@@ -167,44 +244,6 @@ export const projects = [
     live: "https://togetherly-frontend.vercel.app/",
     frontendRepo: "https://github.com/nahid1838/A8-Togetherly-Frontend",
     backendRepo: "https://github.com/nahid1838/Togetherly-Backend",
-  },
-  {
-    slug: "project-two",
-    title: "Project Two",
-    description:
-      "Replace this with a short summary of your project — what it does and the problem it solves.",
-    overview:
-      "Replace this with the story of your project: what problem it solves, who it is for, and what you learned while building it. This paragraph appears on the project details page.",
-    features: [
-      "Replace this with a real feature of your project",
-      "Another feature placeholder — edit me in src/data/site.ts",
-      "Responsive layout that works on all devices",
-      "Fourth feature placeholder",
-    ],
-    tags: ["React", "Node.js", "Express"],
-    image: "",
-    live: "#",
-    frontendRepo: "",
-    backendRepo: "",
-  },
-  {
-    slug: "project-three",
-    title: "Project Three",
-    description:
-      "Replace this with a short summary of your project — what it does and the problem it solves.",
-    overview:
-      "Replace this with the story of your project: what problem it solves, who it is for, and what you learned while building it. This paragraph appears on the project details page.",
-    features: [
-      "Replace this with a real feature of your project",
-      "Another feature placeholder — edit me in src/data/site.ts",
-      "Responsive layout that works on all devices",
-      "Fourth feature placeholder",
-    ],
-    tags: ["Tailwind CSS", "React", "Firebase"],
-    image: "",
-    live: "#",
-    frontendRepo: "",
-    backendRepo: "",
   },
 ];
 

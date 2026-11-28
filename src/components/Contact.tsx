@@ -16,7 +16,14 @@ import {
 import { contact, site } from "@/data/site";
 
 const fieldClass =
-  "w-full rounded-lg border border-white/10 bg-surface px-4 py-3 text-sm text-gray-200 placeholder:text-gray-500 transition-colors focus:border-brand focus:outline-none";
+  "w-full rounded-lg border border-white/10 bg-surface px-4 py-3 text-base text-gray-200 placeholder:text-gray-500 transition-colors focus:border-brand focus:outline-none sm:text-sm";
+
+// Selects: elevated surface, roomier padding, chevron badge (see group wrapper)
+const selectClass =
+  "w-full cursor-pointer appearance-none rounded-xl border border-white/10 bg-surface-2 px-4 py-3.5 pr-12 text-base text-gray-200 transition-all hover:border-white/20 focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none sm:text-sm";
+
+const chevronBadgeClass =
+  "pointer-events-none absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-gray-400 transition-all duration-300 group-focus-within:border-brand/50 group-focus-within:bg-brand/15 group-focus-within:text-brand group-focus-within:rotate-180";
 
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -131,13 +138,13 @@ export default function Contact() {
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="relative">
+              <div className="group relative">
                 <select
                   name="projectType"
                   defaultValue=""
                   aria-label="Project Type"
                   required
-                  className={`${fieldClass} appearance-none pr-10`}
+                  className={selectClass}
                 >
                   <option value="" disabled>
                     Project Type
@@ -148,18 +155,17 @@ export default function Contact() {
                     </option>
                   ))}
                 </select>
-                <FiChevronDown
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-gray-500"
-                />
+                <span aria-hidden="true" className={chevronBadgeClass}>
+                  <FiChevronDown />
+                </span>
               </div>
-              <div className="relative">
+              <div className="group relative">
                 <select
                   name="budget"
                   defaultValue=""
                   aria-label="Budget Range"
                   required
-                  className={`${fieldClass} appearance-none pr-10`}
+                  className={selectClass}
                 >
                   <option value="" disabled>
                     Budget Range
@@ -170,10 +176,9 @@ export default function Contact() {
                     </option>
                   ))}
                 </select>
-                <FiChevronDown
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-gray-500"
-                />
+                <span aria-hidden="true" className={chevronBadgeClass}>
+                  <FiChevronDown />
+                </span>
               </div>
             </div>
 

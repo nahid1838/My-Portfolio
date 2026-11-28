@@ -4,6 +4,7 @@ import {
   FiMapPin,
   FiClock,
   FiDownload,
+  FiExternalLink,
 } from "react-icons/fi";
 import { about, site } from "@/data/site";
 
@@ -87,12 +88,23 @@ export default function About() {
             >
               {site.lastName}
             </p>
-            <a
-              href={site.resume}
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-xs font-semibold tracking-wider text-white transition-colors hover:border-brand hover:text-brand"
-            >
-              DOWNLOAD RESUME <FiDownload aria-hidden="true" />
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={site.resume}
+                download
+                className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-2.5 text-xs font-bold tracking-wider text-black shadow-[0_0_25px_rgba(249,115,22,0.35)] transition-all hover:-translate-y-0.5 hover:bg-brand-light hover:shadow-[0_0_35px_rgba(249,115,22,0.5)]"
+              >
+                DOWNLOAD RESUME <FiDownload aria-hidden="true" />
+              </a>
+              <a
+                href={site.resumeDrive}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-2.5 text-xs font-semibold tracking-wider text-gray-300 transition-colors hover:border-brand hover:text-brand"
+              >
+                VIEW ONLINE <FiExternalLink aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </div>

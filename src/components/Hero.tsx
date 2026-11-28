@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { FiArrowRight, FiFolder, FiMail } from "react-icons/fi";
+import { FiArrowRight, FiFolder, FiMail, FiFileText } from "react-icons/fi";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import {
   SiReact,
@@ -16,6 +16,7 @@ const socialIcons: Record<string, React.ReactNode> = {
   GitHub: <FaGithub aria-hidden="true" />,
   LinkedIn: <FaLinkedinIn aria-hidden="true" />,
   Email: <FiMail aria-hidden="true" />,
+  Resume: <FiFileText aria-hidden="true" />,
 };
 
 export default function Hero() {

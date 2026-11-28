@@ -9,7 +9,8 @@ Designation: Full Stack Developer
 Tagline: [Hi I am Nadiul Islam Nahid. "I build fast, responsive and user-friendly web applications."]
 Location: Dhaka, Bangladesh
 Profile Photo: /images/profile.jpg 
-Resume File: /resume/Nahid-Resume.pdf (not ready yet, keep a clickable button for now)
+Resume File: /resume/Nahid-Resume.pdf (self-hosted, ready)
+Resume Drive Link: https://drive.google.com/file/d/18k-Uo-7OBvw68NQ3TzIprgpSMl4QsSVP/view?usp=sharing
 
 
 
@@ -86,4 +87,4 @@ WhatsApp: 01690197119
 --- 5. SOCIAL LINKS ---
 GitHub: https://github.com/nahid1838
 LinkedIn: https://www.linkedin.com/in/nadiul-islam-nahid/
-Resume: 
+Resume: https://drive.google.com/file/d/18k-Uo-7OBvw68NQ3TzIprgpSMl4QsSVP/view?usp=sharing
