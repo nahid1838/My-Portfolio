@@ -37,7 +37,7 @@ export const site = {
   whatsapp: "01690197119",
   resume: "/resume/Nahid-Resume.pdf", // self-hosted PDF in /public/resume
   resumeDrive:
-    "https://drive.google.com/file/d/18k-Uo-7OBvw68NQ3TzIprgpSMl4QsSVP/view?usp=sharing",
+    "https://drive.google.com/file/d/1K1zI_leOE28Tva7ZHnmcAl68uPCjbPOM/view?usp=sharing",
   availability: "Available for Freelance",
   responseTime: "Within 24 hours",
   profileImage: "/images/profile.png",
