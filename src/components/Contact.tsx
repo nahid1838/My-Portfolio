@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   FiMail,
   FiPhone,
@@ -14,6 +15,7 @@ import {
   FiX,
 } from "react-icons/fi";
 import { contact, site } from "@/data/site";
+import Reveal from "./motion/Reveal";
 
 const fieldClass =
   "w-full rounded-lg border border-white/10 bg-surface px-4 py-3 text-base text-gray-200 placeholder:text-gray-500 transition-colors focus:border-brand focus:outline-none sm:text-sm";
@@ -101,8 +103,8 @@ export default function Contact() {
       className="border-t border-white/5 py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
-        {/* ---- Left: heading + visual-only form ---- */}
-        <div>
+        {/* ---- Left: heading + form ---- */}
+        <Reveal y={26} duration={0.68}>
           <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.3em] text-brand uppercase">
             <span aria-hidden="true">—</span> {contact.eyebrow}
           </p>
@@ -207,10 +209,10 @@ export default function Contact() {
               )}
             </button>
           </form>
-        </div>
+        </Reveal>
 
         {/* ---- Right: contact info card ---- */}
-        <div className="lg:pt-16">
+        <Reveal delay={0.14} y={26} duration={0.68} className="lg:pt-16">
           <div className="rounded-2xl border border-white/10 bg-surface p-6">
             <ul className="space-y-5">
               {contact.info.map(({ label, value, href }) => {
@@ -270,39 +272,46 @@ export default function Contact() {
             </a>
             .
           </p>
-        </div>
+        </Reveal>
       </div>
 
       {/* Toast notifications (fixed — no layout impact) */}
-      {toast && (
-        <div
-          role="status"
-          aria-live="polite"
-          className={`toast-enter fixed right-4 top-20 z-[60] flex max-w-sm items-start gap-3 rounded-xl border bg-[#16161a] px-4 py-3 shadow-2xl sm:right-6 ${
-            toast.type === "success"
-              ? "border-green-500/40"
-              : "border-red-500/40"
-          }`}
-        >
-          <span
-            className={`mt-0.5 shrink-0 ${
-              toast.type === "success" ? "text-green-500" : "text-red-400"
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            key={toast.message}
+            role="status"
+            aria-live="polite"
+            initial={{ opacity: 0, y: -14, x: 18, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, x: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, x: 18, scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 360, damping: 28 }}
+            className={`fixed right-4 top-20 z-[60] flex max-w-sm items-start gap-3 rounded-xl border bg-[#16161a] px-4 py-3 shadow-2xl sm:right-6 ${
+              toast.type === "success"
+                ? "border-green-500/40"
+                : "border-red-500/40"
             }`}
-            aria-hidden="true"
           >
-            {toast.type === "success" ? <FiCheckCircle /> : <FiAlertCircle />}
-          </span>
-          <p className="text-sm leading-snug text-gray-200">{toast.message}</p>
-          <button
-            type="button"
-            aria-label="Dismiss notification"
-            onClick={() => setToast(null)}
-            className="ml-auto shrink-0 text-gray-500 transition-colors hover:text-white"
-          >
-            <FiX />
-          </button>
-        </div>
-      )}
+            <span
+              className={`mt-0.5 shrink-0 ${
+                toast.type === "success" ? "text-green-500" : "text-red-400"
+              }`}
+              aria-hidden="true"
+            >
+              {toast.type === "success" ? <FiCheckCircle /> : <FiAlertCircle />}
+            </span>
+            <p className="text-sm leading-snug text-gray-200">{toast.message}</p>
+            <button
+              type="button"
+              aria-label="Dismiss notification"
+              onClick={() => setToast(null)}
+              className="ml-auto shrink-0 text-gray-500 transition-colors hover:text-white"
+            >
+              <FiX />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

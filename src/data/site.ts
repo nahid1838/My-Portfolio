@@ -46,12 +46,12 @@ export const site = {
 };
 
 export const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/#home" },
+  { label: "About", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export const socials = [
@@ -63,25 +63,29 @@ export const socials = [
 
 export const about = {
   eyebrow: "About Me",
-  title: "Building Digital Solutions That Make a Difference",
+  title: "Turning Ideas Into Modern Digital Experiences",
   intro:
-    "Hi, I'm Nadiul Islam Nahid, a web developer based in Dhaka, Bangladesh. I'm training to become a Full Stack Developer through Programming Hero's Complete Web Development course (Batch 14), building complete web applications from interface to database.",
+    "Hi, I'm Nadiul Islam Nahid, a Full Stack Developer based in Dhaka, Bangladesh. I build modern, responsive, and scalable web applications, combining thoughtful user interfaces with reliable backend systems. I enjoy turning ideas into functional digital products that deliver meaningful user experiences.",
   blocks: [
     {
       title: "My Journey",
-      text: "I started with HTML, CSS and JavaScript, then moved to Tailwind CSS, TypeScript and Next.js. I'm now growing on the backend with Node.js, Express.js, MongoDB and secure authentication using Better Auth. I learn by building, so every new concept becomes a real project deployed live on Vercel.",
+      text: "My journey into web development started with HTML, CSS, and JavaScript, gradually expanding into modern frontend and backend development. I have successfully completed the Complete Web Development Program (Batch 14) from Programming Hero, where I developed a strong foundation in full stack development. Since then, I've focused on building practical applications, working with REST APIs, database management, authentication systems, and role-based dashboards. I believe the best way to grow as a developer is through continuous learning and building real-world projects.",
     },
     {
-      title: "What I Enjoy",
-      text: "I enjoy crafting clean, responsive interfaces and connecting them to reliable backends. I care about details like readable code, smooth interactions and a clear structure, and I like solving problems one step at a time.",
+      title: "What I Do",
+      text: "I enjoy working across the full development stack, from crafting intuitive user interfaces to developing secure backend functionality. My work focuses on building responsive experiences, reliable application systems, interactive dashboards, and practical solutions that address real-world needs.",
     },
     {
-      title: "Beyond Code",
-      text: "Outside programming, I'm interested in web design and visual aesthetics, and I enjoy making cartoon-style video content. Both keep me creative and help me think more visually when I design websites.",
+      title: "What Drives Me",
+      text: "I value clean, maintainable code, thoughtful architecture, and meaningful user experiences. I enjoy solving development challenges, exploring modern technologies, and continuously improving how I build applications. I'm also interested in using AI-powered development tools responsibly to improve productivity and problem-solving.",
     },
     {
-      title: "My Goal",
-      text: "I'm aiming to grow into a professional full stack developer and contribute to real-world products. I'm open to internships, junior developer roles and freelance projects.",
+      title: "Beyond Development",
+      text: "Beyond coding, I'm passionate about web design, visual aesthetics, and exploring AI-powered tools to create engaging video content and creative digital experiences.",
+    },
+    {
+      title: "What's Next?",
+      text: "I'm continuously working to strengthen my technical skills and build meaningful digital products. I'm open to opportunities where I can contribute as a Junior Full Stack Developer, collaborate with talented teams, and grow through real-world development challenges.",
     },
   ],
   quickFacts: [
@@ -141,45 +145,77 @@ export const techs: {
     { name: "CSS3", icon: SiCss, color: "#1572B6" },
   ];
 
-export const projects = [
+export type ProjectCategory = "Full Stack" | "Frontend" | "Backend";
+
+export type Project = {
+  slug: string;
+  title: string;
+  category: ProjectCategory;
+  featured?: boolean;
+  projectType?: string;
+  tagline?: string;
+  description: string;
+  overview: string;
+  features: string[];
+  tags: string[];
+  image?: string;
+  live?: string;
+  frontendRepo?: string;
+  backendRepo?: string;
+};
+
+export const projects: Project[] = [
   {
-    slug: "uk-job-board",
-    title: "UK Job Board",
+    slug: "nexora",
+    title: "Nexora — Digital Marketplace",
+    category: "Full Stack",
+    featured: true,
+    projectType: "Full Stack Digital Marketplace",
+    tagline: "Discover. Create. Elevate.",
     description:
-      "A full-stack job portal connecting job seekers with employers across the UK, featuring job listings, company profiles, application management, and role-based dashboards.",
-
+      "A modern digital products marketplace where creators can showcase and sell digital products, while buyers can discover, purchase, and securely download quality digital resources.",
     overview:
-      "UK Job Board is a full-stack recruitment platform designed to simplify the job search and hiring process in the United Kingdom. Job seekers can explore opportunities, discover companies, and manage their job applications, while employers can create company profiles, publish job vacancies, and manage applicants. The platform also includes an admin dashboard for managing users, approving employer applications, and maintaining platform activities. Building this project strengthened my understanding of authentication, role-based access control, database management, and full-stack application development.",
-
+      "Nexora is a modern digital products marketplace where creators can showcase and sell digital products, while buyers can discover, purchase, and securely download quality digital resources. Built as a full-stack application with role-based dashboards for Buyers, Sellers, and Admins, Nexora covers product discovery, seller and product approval workflows, shopping cart and Stripe checkout, secure digital downloads, buyer reviews, marketplace analytics, and AI-powered product recommendations.",
     features: [
-      "Google and GitHub authentication with secure account management",
-      "Role-based dashboards for Job Seekers, Employers, and Admins",
-      "Job posting, browsing, searching, and filtering functionality",
-      "Job application and application status management",
-      "Employer registration and admin approval workflow",
-      "Company profiles and detailed job information",
-      "CV upload and management for job seekers",
-      "Responsive design for desktop, tablet, and mobile devices"
+      "Digital product discovery with search, filtering, sorting, and pagination",
+      "Buyer, Seller, and Admin role-based dashboards",
+      "Seller applications and admin approval workflow",
+      "Product management and product approval system",
+      "Secure authentication and role-based authorization",
+      "Shopping cart and checkout functionality",
+      "Stripe payment integration",
+      "Secure digital product downloads",
+      "Buyer reviews and ratings",
+      "Sales, earnings, and marketplace analytics",
+      "AI-powered product recommendations",
     ],
-
     tags: [
       "Next.js",
+      "React",
       "TypeScript",
       "Tailwind CSS",
       "Node.js",
       "Express.js",
-      "MongoDB",
-      "Better Auth"
+      "MongoDB Atlas",
+      "Better Auth",
+      "JWT",
+      "TanStack Query",
+      "Axios",
+      "ImgBB",
+      "Supabase Storage",
+      "Stripe",
     ],
-
-    image: "/projects/uk-job-board.png",
-    live: "https://uk-job-board-frontend.vercel.app",
-    frontendRepo: "https://github.com/nahid1838/UK-Job-Board-Frontend",
-    backendRepo: "https://github.com/nahid1838/UK-Job-Board-Backend",
+    image: "/projects/nexora.jpg",
+    live: "https://nexora-client-mocha.vercel.app",
+    frontendRepo: "https://github.com/nahid1838/Nexora-Frontend",
+    backendRepo: "https://github.com/nahid1838/Nexora-Backend",
   },
   {
     slug: "equipora",
     title: "Equipora",
+    category: "Full Stack",
+    featured: true,
+    projectType: "Equipment Rental Marketplace",
     description:
       "A full-stack equipment rental marketplace where users can discover, rent, and manage equipment across multiple categories, while owners can list and manage their rental products.",
 
@@ -208,7 +244,7 @@ export const projects = [
       "Express.js",
       "MongoDB",
       "Better Auth",
-      "Stripe"
+      "Stripe",
     ],
 
     image: "/projects/equipora.png",
@@ -217,8 +253,48 @@ export const projects = [
     backendRepo: "https://github.com/nahid1838/Equipora-Backend",
   },
   {
+    slug: "uk-job-board",
+    title: "UK Job Board",
+    category: "Full Stack",
+    featured: true,
+    projectType: "Recruitment Platform",
+    description:
+      "A full-stack job portal connecting job seekers with employers across the UK, featuring job listings, company profiles, application management, and role-based dashboards.",
+
+    overview:
+      "UK Job Board is a full-stack recruitment platform designed to simplify the job search and hiring process in the United Kingdom. Job seekers can explore opportunities, discover companies, and manage their job applications, while employers can create company profiles, publish job vacancies, and manage applicants. The platform also includes an admin dashboard for managing users, approving employer applications, and maintaining platform activities. Building this project strengthened my understanding of authentication, role-based access control, database management, and full-stack application development.",
+
+    features: [
+      "Google and GitHub authentication with secure account management",
+      "Role-based dashboards for Job Seekers, Employers, and Admins",
+      "Job posting, browsing, searching, and filtering functionality",
+      "Job application and application status management",
+      "Employer registration and admin approval workflow",
+      "Company profiles and detailed job information",
+      "CV upload and management for job seekers",
+      "Responsive design for desktop, tablet, and mobile devices",
+    ],
+
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Better Auth",
+    ],
+
+    image: "/projects/uk-job-board.png",
+    live: "https://uk-job-board-frontend.vercel.app",
+    frontendRepo: "https://github.com/nahid1838/UK-Job-Board-Frontend",
+    backendRepo: "https://github.com/nahid1838/UK-Job-Board-Backend",
+  },
+  {
     slug: "togetherly",
     title: "Togetherly – Small Acts. Big Impact.",
+    category: "Full Stack",
+    featured: false,
     description:
       "A community-driven social events platform where people create, explore and join meaningful events to support local communities and make a positive impact.",
     overview:
@@ -246,6 +322,14 @@ export const projects = [
     backendRepo: "https://github.com/nahid1838/Togetherly-Backend",
   },
 ];
+
+export const featuredProjects = projects
+  .filter((project) => project.featured)
+  .slice(0, 3);
+
+export const projectCategories: ProjectCategory[] = Array.from(
+  new Set(projects.map((project) => project.category)),
+);
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);

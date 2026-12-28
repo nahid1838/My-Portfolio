@@ -11,6 +11,8 @@ import {
   FiCheck,
 } from "react-icons/fi";
 import { projects, site } from "@/data/site";
+import Reveal from "@/components/motion/Reveal";
+import { StaggerGroup, StaggerItem } from "@/components/motion/Stagger";
 
 // This route's content is fully prerendered via generateStaticParams.
 // Awaiting `params` at the top level is fine here — this opts the page
@@ -53,62 +55,71 @@ export default async function ProjectDetailPage(
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Back link */}
         <Link
-          href="/#projects"
+          href="/projects"
           className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-gray-400 uppercase transition-colors hover:text-brand"
         >
           <FiArrowLeft aria-hidden="true" /> All Projects
         </Link>
 
         {/* Heading */}
-        <p className="mt-8 flex items-center gap-3 text-xs font-semibold tracking-[0.3em] text-brand uppercase">
-          <span aria-hidden="true">—</span> Project Details
-        </p>
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-          {project.title}
-        </h1>
-        <div className="mt-5 flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-gray-400"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
+        <Reveal immediate y={24} duration={0.62}>
+          <p className="mt-8 flex items-center gap-3 text-xs font-semibold tracking-[0.3em] text-brand uppercase">
+            <span aria-hidden="true">—</span> {project.category} Project
+          </p>
+          <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+            {project.title}
+          </h1>
+          {project.tagline && (
+            <p className="mt-3 text-sm font-medium text-brand/90 sm:text-base">
+              {project.tagline}
+            </p>
+          )}
+          <div className="mt-5 flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-gray-400"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </Reveal>
 
         {/* Visual + summary */}
         <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-14">
-          <div className="overflow-hidden rounded-2xl border border-white/5 bg-gradient-to-br from-[#1f1f26] to-[#121215]">
-            <div className="flex h-9 items-center gap-1.5 border-b border-white/5 px-4">
-              <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" />
-              <span className="h-2.5 w-2.5 rounded-full bg-yellow-500/70" />
-              <span className="h-2.5 w-2.5 rounded-full bg-green-500/70" />
+          <Reveal immediate delay={0.12} y={26} scale={0.96} duration={0.68}>
+            <div className="overflow-hidden rounded-2xl border border-white/5 bg-gradient-to-br from-[#1f1f26] to-[#121215]">
+              <div className="flex h-9 items-center gap-1.5 border-b border-white/5 px-4">
+                <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" />
+                <span className="h-2.5 w-2.5 rounded-full bg-yellow-500/70" />
+                <span className="h-2.5 w-2.5 rounded-full bg-green-500/70" />
+              </div>
+              <div className="relative aspect-video">
+                {project.image ? (
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
+                    priority
+                  />
+                ) : (
+                  <div
+                    aria-hidden="true"
+                    className="flex h-full items-center justify-center"
+                  >
+                    <span className="rounded-2xl bg-brand/10 p-7 text-6xl text-brand/60">
+                      <FiFolder />
+                    </span>
+                  </div>
+                )}
+              </div>
             </div>
-            <div className="relative aspect-video">
-              {project.image ? (
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                  priority
-                />
-              ) : (
-                <div
-                  aria-hidden="true"
-                  className="flex h-full items-center justify-center"
-                >
-                  <span className="rounded-2xl bg-brand/10 p-7 text-6xl text-brand/60">
-                    <FiFolder />
-                  </span>
-                </div>
-              )}
-            </div>
-          </div>
+          </Reveal>
 
-          <div>
+          <Reveal immediate delay={0.2} y={24} duration={0.65}>
             <h2 className="text-xl font-bold sm:text-2xl">Overview</h2>
             <p className="mt-4 text-sm leading-relaxed text-gray-400 sm:text-base">
               {project.overview}
@@ -146,27 +157,28 @@ export default async function ProjectDetailPage(
                 </a>
               )}
             </div>
-          </div>
+          </Reveal>
         </div>
 
         {/* Key features */}
         <div className="mt-16">
-          <h2 className="text-xl font-bold sm:text-2xl">Key Features</h2>
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+          <Reveal>
+            <h2 className="text-xl font-bold sm:text-2xl">Key Features</h2>
+          </Reveal>
+          <StaggerGroup stagger={0.07} className="mt-6 grid gap-4 sm:grid-cols-2">
             {project.features.map((feature) => (
-              <li
-                key={feature}
-                className="flex items-start gap-3 rounded-xl border border-white/5 bg-surface p-4"
-              >
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs text-brand">
-                  <FiCheck aria-hidden="true" />
-                </span>
-                <span className="text-sm leading-relaxed text-gray-400">
-                  {feature}
-                </span>
-              </li>
+              <StaggerItem key={feature} y={18} duration={0.52}>
+                <div className="flex h-full items-start gap-3 rounded-xl border border-white/5 bg-surface p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/30">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs text-brand">
+                    <FiCheck aria-hidden="true" />
+                  </span>
+                  <span className="text-sm leading-relaxed text-gray-400">
+                    {feature}
+                  </span>
+                </div>
+              </StaggerItem>
             ))}
-          </ul>
+          </StaggerGroup>
         </div>
 
         {/* Prev / next */}

@@ -1,6 +1,9 @@
 import { FiActivity, FiZap, FiAward } from "react-icons/fi";
 import type { IconType } from "react-icons";
 import { getContributions, formatDateLabel } from "@/lib/github";
+import Reveal from "./motion/Reveal";
+import { StaggerGroup, StaggerItem } from "./motion/Stagger";
+import CountUp from "./motion/CountUp";
 
 const LEVEL_CLASSES = [
   "bg-[#1a1a20]",
@@ -20,10 +23,16 @@ export default async function Contributions() {
   const data = await getContributions();
   if (!data) return null; // no token / API failure → section hides itself
 
-  const values = [
-    data.total.toLocaleString("en-US"),
-    `${data.currentStreak} ${data.currentStreak === 1 ? "day" : "days"}`,
-    `${data.bestStreak} ${data.bestStreak === 1 ? "day" : "days"}`,
+  const statNumbers = [
+    { value: data.total, suffix: "" },
+    {
+      value: data.currentStreak,
+      suffix: data.currentStreak === 1 ? " day" : " days",
+    },
+    {
+      value: data.bestStreak,
+      suffix: data.bestStreak === 1 ? " day" : " days",
+    },
   ];
 
   const weekdayRows: { row: number; label: string }[] = [
@@ -39,7 +48,7 @@ export default async function Contributions() {
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center">
+        <Reveal className="text-center">
           <p className="text-xs font-semibold tracking-[0.3em] text-brand uppercase">
             Open Source Activity
           </p>
@@ -49,31 +58,36 @@ export default async function Contributions() {
           <p className="mt-3 text-sm text-gray-400 sm:text-base">
             {data.total.toLocaleString("en-US")} contributions in the last year
           </p>
-        </div>
+        </Reveal>
 
         {/* Stat chips */}
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <StaggerGroup stagger={0.1} className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {stats.map(({ icon: Icon, label }, i) => (
-            <div
-              key={label}
-              className="flex items-center gap-4 rounded-2xl border border-white/5 bg-surface p-5 transition-colors hover:border-brand/40"
-            >
-              <span
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-xl text-brand"
-                aria-hidden="true"
-              >
-                <Icon />
-              </span>
-              <div className="min-w-0">
-                <p className="text-xl font-bold sm:text-2xl">{values[i]}</p>
-                <p className="truncate text-xs text-gray-500">{label}</p>
+            <StaggerItem key={label} y={24} scale={0.96}>
+              <div className="flex items-center gap-4 rounded-2xl border border-white/5 bg-surface p-5 transition-all duration-200 hover:-translate-y-1 hover:border-brand/40">
+                <span
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-xl text-brand"
+                  aria-hidden="true"
+                >
+                  <Icon />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xl font-bold sm:text-2xl">
+                    <CountUp
+                      value={statNumbers[i].value}
+                      suffix={statNumbers[i].suffix}
+                      duration={0.95}
+                    />
+                  </p>
+                  <p className="truncate text-xs text-gray-500">{label}</p>
+                </div>
               </div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
 
         {/* Heatmap */}
-        <div className="mt-8 rounded-2xl border border-white/5 bg-surface p-4 sm:p-6">
+        <Reveal delay={0.12} y={28} duration={0.72} className="mt-8 rounded-2xl border border-white/5 bg-surface p-4 sm:p-6">
           <div className="overflow-x-auto pb-2">
             <div className="min-w-[792px]">
               {/* Month labels (aligned with week columns below) */}
@@ -152,7 +166,7 @@ export default async function Contributions() {
           <p className="mt-3 text-right text-[11px] text-gray-600">
             Data from GitHub · refreshed daily
           </p>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
